@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PROJECTE : Calendari d'Advent 2026 (frases)
+  VERSIÓ   : v1.9
+  AUTOR    : Albert Martínez (fet amb Claude)
+  ------------------------------------------------------------
+  HISTORIAL
+  v1.9 (29-11-2026)
+    - Dia 17: nova frase de Maquiavel (la tormenta) en lloc de la
+      del policia, que passa a la carpeta 2027_Frases.
+    - Dia 24: "Un sabio dijo" (Estás vivo. Tienes un hogar...),
+      en lloc del missatge provisional.
+  v1.8 (29-11-2026)
+    - La targeta de la frase porta dues campanes daurades amb
+      llaç vermell en lloc del grèvol (el calendari conserva
+      el grèvol als cantons).
+  v1.7 (29-11-2026)
+    - Targeta de la frase més festiva: paper amb degradat i
+      doble vora daurada, branqueta de grèvol al cantó,
+      "Molt bon dia!" en lletra manuscrita vermella, cometes
+      grans daurades, separador d'estrella i botó vermell.
+  v1.6 (29-11-2026)
+    - Adorns de grèvol amb volum: fulles amb degradat i nervi
+      brillant, tres fulles, boles amb llum i reflex, ombra.
+  v1.5 (29-11-2026)
+    - Salutació "Molt bon dia!" a dalt de la targeta de la frase.
+    - Finestretes en relleu (vora clara a dalt, ombra a baix,
+      números gravats); en prémer s'enfonsen una mica.
+  v1.4 (29-11-2026)
+    - Adorns de Nadal: una branqueta de grèvol amb boles
+      vermelles a cada cantó del calendari.
+  v1.3 (29-11-2026)
+    - La porta s'obre més a poc a poc i suau (1,6 s).
+    - Quan la porta acaba d'obrir-se, surten estrelles daurades
+      i després apareix la frase.
+  v1.2 (29-11-2026)
+    - Calendari més petit: graella d'amplada màxima 620 px,
+      números, títol i targeta de la frase més petits.
+  v1.1 (29-11-2026)
+    - En obrir una finestra, el calendari es difumina i la frase
+      apareix a poc a poc al damunt.
+    - Només la finestra del dia es veu encesa; totes les altres
+      surten apagades (les passades es poden obrir igualment).
+    - Mode prova d'un dia: afegint #dia-7 (o qualsevol número
+      de l'1 al 24) el calendari fa com si fos aquell dia.
+  v1.0 (29-11-2026)
+    - Primera versió.
+    - 24 finestretes (1-24 de desembre de 2026) en ordre barrejat.
+    - Només s'obren la finestra d'avui i les dels dies passats;
+      les futures surten tancades amb un avís.
+    - 23 frases de la carpeta PTIL_Frases (imatges + Word).
+    - Dia 24: missatge provisional fins que triem la frase (fet a v1.9).
+    - Mode prova: afegint #prova al final de l'enllaç s'obren totes.
+  ============================================================
+-->
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendari d'Advent 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Source+Sans+3:wght@400;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: càlid, tranquil, una mica solemne, com un regal fet a mà.
+IDEA: un calendari d'advent de cartró, amb finestretes numerades.
+PICTURE: la graella de 24 portes és el dibuix; s'obren com una porta.
+COLOUR and TYPE: verd avet profund, or de paper daurat, vermell de cinta; Fraunces + Source Sans 3.
+LAYOUT: títol modest a dalt, graella de 6x4 (4x6 al mòbil), targeta de frase sobre tot.
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#123d2c,#0b2219);--board:light-dark(#18503a,#103326);
+ --door:light-dark(#f4ead2,#e9dcbc);--doorInk:#5a1a14;--gold:#d8b25a;--red:#b8322a;
+ --ink:#f6efdc;--muted:light-dark(#cfe0d3,#a9c2b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:660px;margin:0 auto}
+h1{font:700 clamp(24px,4vw,34px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance;color:var(--ink)}
+.sub{color:var(--muted);margin:0 0 34px;font-size:15px}
+.board{background:var(--board);border:2px solid var(--gold);border-radius:18px;padding:clamp(8px,1.6vw,14px);
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.2vw,10px);
+ box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 0 0 6px rgba(216,178,90,.12)}
+@media(max-width:600px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wrap{position:relative}
+.holly{position:absolute;width:clamp(64px,13vw,110px);height:clamp(64px,13vw,110px);pointer-events:none;z-index:2;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.holly.tl{top:-34px;left:-34px;transform:rotate(-100deg)}
+.holly.tr{top:-34px;right:-34px;transform:rotate(-10deg)}
+.holly.bl{bottom:-34px;left:-34px;transform:rotate(170deg)}
+.holly.br{bottom:-34px;right:-34px;transform:rotate(80deg)}
+.cell{aspect-ratio:1/1.1;perspective:700px;position:relative}
+.cell .back{position:absolute;inset:0;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2a1a10,#120b06);
+ display:grid;place-items:center;color:var(--gold);font:700 15px Fraunces,serif}
+button.door{position:absolute;inset:0;width:100%;border:0;border-radius:10px;cursor:pointer;
+ background:var(--door);color:var(--doorInk);font:700 clamp(18px,3.4vw,26px)/1 Fraunces,Georgia,serif;
+ background-image:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.12));
+ box-shadow:0 6px 0 #9c8a62,0 9px 14px rgba(0,0,0,.45),inset 2px 2px 0 rgba(255,255,255,.7),inset -2px -3px 0 rgba(0,0,0,.18);
+ text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.25);
+ transform-origin:left center;transition:transform 1.6s cubic-bezier(.45,.05,.25,1);min-height:44px}
+button.door::after{content:"";position:absolute;right:10%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+button.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cell.today button.door{background-color:var(--red);color:#fff4dc;text-shadow:0 -1px 0 rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.25);
+ box-shadow:0 0 0 3px var(--gold),0 6px 0 #7a1c17,0 10px 18px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -3px 0 rgba(0,0,0,.25)}
+.cell:not(.opened) button.door:active{translate:0 4px;box-shadow:0 2px 0 #9c8a62,0 4px 8px rgba(0,0,0,.4),inset 2px 2px 0 rgba(255,255,255,.6),inset -2px -2px 0 rgba(0,0,0,.18)}
+main{transition:filter .6s ease,opacity .6s ease}
+body.reading main{filter:blur(6px) brightness(.55);opacity:.85}
+.cell:not(.today) button.door{filter:grayscale(.85) brightness(.55)}
+.cell:not(.today) .back{opacity:.5}
+body.alltest .cell button.door{filter:none}
+.cell.locked button.door{opacity:.9}
+.cell.locked button.door::before{content:"🔒";position:absolute;bottom:6px;right:8px;font-size:12px;opacity:.55}
+.cell.opened button.door{transform:rotateY(-105deg)}
+.note{color:var(--muted);font-size:13px;margin:14px 0 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120%);background:#1c0e08;color:var(--ink);
+ border:1px solid var(--gold);padding:12px 18px;border-radius:12px;max-width:90vw;text-align:center;transition:transform .3s;z-index:5}
+.toast{visibility:hidden}.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.veil{position:fixed;inset:0;background:rgba(5,15,10,.35);display:grid;place-items:center;padding:16px;z-index:9;
+ opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.veil.show{opacity:1;visibility:visible;transition:opacity .6s ease}
+.veil .card{transform:translateY(18px) scale(.97);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.veil.show .card{transform:none}
+.veil blockquote,.veil .who{opacity:0;transition:opacity .8s ease .35s}
+.veil.show blockquote,.veil.show .who{opacity:1}
+.card{color:#2b1510;max-width:470px;width:100%;border-radius:18px;padding:clamp(26px,5vw,38px) clamp(22px,4.5vw,34px) clamp(22px,4vw,30px);text-align:center;position:relative;
+ background:radial-gradient(120% 90% at 50% 0%,#fffaf0 0%,#f6ead0 55%,#ead9b3 100%);
+ border:2px solid #c9a24e;box-shadow:0 0 0 6px #f6ead0,0 0 0 8px #c9a24e,0 30px 70px rgba(0,0,0,.55)}
+.card::before{content:"\201C";position:absolute;left:14px;top:-6px;font:700 110px/1 Fraunces,Georgia,serif;color:#d8b25a;opacity:.35;pointer-events:none}
+.card .chol{position:absolute;width:130px;height:120px;top:-62px;right:-44px;transform:rotate(8deg);filter:drop-shadow(0 5px 5px rgba(0,0,0,.35));pointer-events:none}
+@media(max-width:600px){.card .chol{width:100px;height:92px;top:-50px;right:-6px}}
+.card .sep{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px auto 14px;color:#c9a24e;max-width:240px}
+.card .sep::before,.card .sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24e,transparent)}
+.card .sep svg{width:16px;height:16px;flex:none}
+.card .hello{margin:0 0 4px;font:700 clamp(30px,6vw,40px)/1.05 "Dancing Script",cursive;color:#b8322a;text-shadow:0 1px 0 #fff}
+.card .day{font:600 14px "Source Sans 3",sans-serif;color:#7a5a2a;margin:0;letter-spacing:.02em}
+.card blockquote{margin:0;font:400 clamp(17px,3vw,21px)/1.4 Fraunces,Georgia,serif;text-wrap:pretty}
+.card .who{margin:16px 0 0;font:italic 600 17px Fraunces,Georgia,serif;color:#123d2c}
+.card .close{margin-top:22px;min-height:44px;padding:0 26px;border:0;border-radius:22px;background:linear-gradient(#cf3b31,#a8251f);box-shadow:0 3px 0 #7a1c17,0 6px 12px rgba(0,0,0,.25);color:#fff6e4;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.card .close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.star{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;z-index:8;color:#f3d27a;
+ animation:fly 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+.star svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 4px rgba(255,215,120,.9))}
+@keyframes fly{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}15%{opacity:1}
+ 100%{transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.star{display:none}button.door,.toast,main,.veil,.veil .card,.veil blockquote,.veil .who{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="lf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd18e"/><stop offset=".45" stop-color="#2e9b55"/><stop offset="1" stop-color="#0f5a2c"/></linearGradient>
+ <linearGradient id="lf2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe09c"/><stop offset=".5" stop-color="#34a85e"/><stop offset="1" stop-color="#11602f"/></linearGradient>
+ <radialGradient id="bry" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff8a7a"/><stop offset=".35" stop-color="#e3302a"/><stop offset=".8" stop-color="#9e1514"/><stop offset="1" stop-color="#6d0c0c"/></radialGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1.5" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".45"/></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5f12"/><stop offset=".3" stop-color="#ffe28a"/><stop offset=".55" stop-color="#e0a92e"/><stop offset="1" stop-color="#7a520e"/></linearGradient>
+ <linearGradient id="bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5e"/><stop offset=".5" stop-color="#d22e27"/><stop offset="1" stop-color="#8e1612"/></linearGradient>
+ <g id="bell1"><path d="M0 -30 C-13 -30 -18 -18 -18 -4 C-18 8 -22 14 -28 18 L28 18 C22 14 18 8 18 -4 C18 -18 13 -30 0 -30Z" fill="url(#gold)" stroke="#6b470b" stroke-width="1.5"/>
+  <rect x="-30" y="16" width="60" height="6" rx="3" fill="url(#gold)" stroke="#6b470b" stroke-width="1.2"/>
+  <circle cx="0" cy="27" r="6" fill="url(#gold)" stroke="#6b470b" stroke-width="1.2"/>
+  <path d="M-9 -22 C-13 -14 -13 -2 -14 8" stroke="#fff6c8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/></g>
+ <symbol id="bells" viewBox="0 0 120 110">
+  <g filter="url(#soft)">
+   <g transform="translate(34 66) rotate(-18)"><use href="#bell1"/></g>
+   <g transform="translate(86 66) rotate(18)"><use href="#bell1"/></g>
+   <path d="M60 24 C48 8 30 10 34 22 C37 30 50 28 60 24Z" fill="url(#bow)" stroke="#6d0f0c" stroke-width="1.2"/>
+   <path d="M60 24 C72 8 90 10 86 22 C83 30 70 28 60 24Z" fill="url(#bow)" stroke="#6d0f0c" stroke-width="1.2"/>
+   <path d="M57 26 L48 46 L54 44 L57 50Z M63 26 L72 46 L66 44 L63 50Z" fill="url(#bow)" stroke="#6d0f0c" stroke-width="1"/>
+   <circle cx="60" cy="25" r="6" fill="url(#bow)" stroke="#6d0f0c" stroke-width="1.2"/>
+   <ellipse cx="58" cy="23" rx="2" ry="1.3" fill="#fff" opacity=".7"/>
+  </g>
+ </symbol>
+ <symbol id="holly" viewBox="0 0 100 100">
+  <g filter="url(#soft)">
+   <path d="M50 52 C40 38 22 38 6 45 C14 49 12 57 19 62 C23 55 31 57 33 64 C39 57 46 60 50 52Z" fill="url(#lf1)" stroke="#0b4421" stroke-width="1.5"/>
+   <path d="M50 52 C45 37 51 19 62 6 C62 17 70 19 71 27 C64 28 62 35 66 40 C58 42 56 48 50 52Z" fill="url(#lf2)" stroke="#0b4421" stroke-width="1.5"/>
+   <path d="M50 52 C60 46 76 48 90 58 C80 60 80 68 74 71 C72 64 63 65 61 70 C58 62 54 60 50 52Z" fill="url(#lf1)" stroke="#0b4421" stroke-width="1.5"/>
+   <path d="M12 47 Q32 46 50 52 M50 52 Q55 30 62 10 M50 52 Q70 54 86 59" fill="none" stroke="#c9f5d6" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+   <circle cx="52" cy="58" r="8" fill="url(#bry)"/>
+   <circle cx="63" cy="55" r="7.5" fill="url(#bry)"/>
+   <circle cx="57" cy="68" r="7" fill="url(#bry)"/>
+   <ellipse cx="49.5" cy="55" rx="2.6" ry="1.8" fill="#fff" opacity=".9"/>
+   <ellipse cx="60.8" cy="52.2" rx="2.4" ry="1.6" fill="#fff" opacity=".9"/>
+   <ellipse cx="54.8" cy="65.4" rx="2.2" ry="1.5" fill="#fff" opacity=".9"/>
+  </g>
+ </symbol></defs></svg>
+<main class="band">
+  <h1>Calendari d'Advent 2026</h1>
+  <p class="sub" id="sub">Cada dia de desembre s'obre una finestreta amb una frase per pensar.</p>
+  <div class="wrap"><div class="board" id="board" aria-label="Finestretes del calendari"></div><svg class="holly tl" aria-hidden="true"><use href="#holly"/></svg><svg class="holly tr" aria-hidden="true"><use href="#holly"/></svg><svg class="holly bl" aria-hidden="true"><use href="#holly"/></svg><svg class="holly br" aria-hidden="true"><use href="#holly"/></svg></div>
+  <p class="note">Les finestretes d'avui i dels dies passats es poden obrir. Les altres, paciència!</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="cday">
+  <div class="card">
+    <svg class="chol" aria-hidden="true"><use href="#bells"/></svg>
+    <p class="hello">Molt bon dia!</p>
+    <p class="day" id="cday"></p>
+    <div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 8.4H23l-6.8 5 2.6 8.4L12 17.8 5.2 22.8l2.6-8.4L1 9.4h8.4z"/></svg></div>
+    <blockquote id="ctext"></blockquote>
+    <p class="who" id="cwho"></p>
+    <button class="close" id="cclose">Tancar</button>
+  </div>
+</div>
+<script>
+{
+const YEAR=2026;
+/* Frases codificades (base64) perquè no es llegeixin directament al codi */
+const F=[
+["Podemos perdonar fácilmente a un niño que le teme a la oscuridad; la verdadera tragedia es cuando un hombre le teme a la luz.","Platón"],
+["No tengo miedo de un ejército de leones dirigido por una oveja. Tengo miedo de un ejército de ovejas dirigido por un león.","Alejandro Magno"],
+["El que no disfruta de la soledad, jamás amará la libertad.","Arthur Schopenhauer"],
+["El problema de la humanidad es que los estúpidos están seguros de todo y los inteligentes están llenos de dudas.","Bertrand Russell"],
+["El poder puede vencer cuando consigue que tengas miedo de pensar.","George Orwell"],
+["El poder puede vencer cuando consigue que prefieras no pensar.","Aldous Huxley"],
+["En un país bien gobernado, la pobreza es algo que avergüenza. En un país mal gobernado, la riqueza es algo que avergüenza.","Confucio"],
+["La dignidad consiste en seguir siendo tú incluso después de perder.","Ernest Hemingway"],
+["La dignidad consiste en seguir siendo humano cuando casi todo te invita a dejar de serlo.","John Steinbeck"],
+["Propongo que la ciencia deje de investigar lo listo que es capaz de ser un mono, e investigue lo imbécil que es capaz de ser el ser humano.","Anónimo"],
+["El nitrógeno en nuestro ADN, el calcio en nuestros dientes, el hierro en nuestra sangre, el carbono en nuestros pasteles de manzana fueron hechos en los interiores de estrellas colapsantes. Estamos hechos de materia estelar.","Carl Sagan"],
+["A donde vaya la multitud, tú corre para el otro lado. Siempre está equivocada.","Charles Bukowski"],
+["La ceguera más peligrosa es creer que tu forma de ver las cosas es la única realidad.","Friedrich Nietzsche"],
+["En el momento en que te molesta el insulto o te complace el halago, sigues siendo un esclavo.","Marco Aurelio"],
+["El pasado ya está juzgado y el futuro pertenece a la incertidumbre. Carga con tu propia voluntad sin lamentaciones de ningún tipo; no te quejes de nada, ni siquiera de ti mismo.","Marco Aurelio"],
+["A veces necesitamos imaginar otro mundo para soportar este; otras veces, para transformarlo.","Miguel de Cervantes"],
+["El defecto habitual del hombre es no prever la tormenta cuando hace buen tiempo.","Nicolás Maquiavelo"],
+["El cuerpo humano es el carruaje; yo, el hombre que lo conduce; el pensamiento, las riendas; los sentimientos, los caballos.","Platón"],
+["Un hombre verdaderamente rico no es aquel que puede comprarlo todo, sino aquel que no necesita comprarlo todo para sentirse completo.","Séneca"],
+["No le tengas miedo a la soledad. Muchas veces es bueno recorrer el camino solo.","Hernán Sabio"],
+["El tiempo no te hará olvidar, te hará madurar y entender mejor las cosas.","Anónimo"],
+["Todos quieren vivir a expensas del Estado. Olvidan que el Estado vive a expensas de todos.","Frédéric Bastiat"],
+["Estamos ante una generación de gente emocionalmente débil, donde todo debe ser suavizado. Porque «todo» es ofensivo… incluida la verdad.","Anónimo"],
+["Estás vivo. Tienes un hogar. Tienes una cama. Tienes comida. Sé agradecido.","Un sabio"]
+].map(([t,a])=>btoa(unescape(encodeURIComponent(t+"\u0001"+a))));
+const dec=s=>decodeURIComponent(escape(atob(s))).split("\u0001");
+
+/* Ordre barrejat de les portes a la graella (com un calendari de cartró) */
+const ORDER=[7,15,3,21,11,1,18,9,24,5,13,20,2,17,10,23,6,14,19,4,22,12,8,16];
+
+const test=location.hash==="#prova";
+const sim=/^#dia-(\d{1,2})$/.exec(location.hash);
+const simDay=sim&&+sim[1]>=1&&+sim[1]<=24?+sim[1]:0;
+const now=simDay?new Date(YEAR,11,simDay,12):new Date();
+const inDec=now.getFullYear()===YEAR&&now.getMonth()===11;
+const after=now.getFullYear()>YEAR||(now.getFullYear()===YEAR&&now.getMonth()>11);
+const today=inDec?now.getDate():0;
+if(test)document.body.classList.add("alltest");
+window.addEventListener("hashchange",()=>location.reload());
+const canOpen=d=>test||after||(inDec&&d<=today);
+
+let opened=[];
+try{opened=JSON.parse(localStorage.getItem("advent2026")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("advent2026",JSON.stringify(opened))}catch(e){}};
+
+const sub=document.getElementById("sub");
+if(test)sub.textContent="Mode prova: totes les finestretes es poden obrir.";
+else if(!inDec&&!after){
+  const start=new Date(YEAR,11,1);
+  const days=Math.ceil((start-now)/864e5);
+  sub.textContent=days>1?"Falten "+days+" dies perquè s'obri la primera finestreta.":"Demà s'obre la primera finestreta!";
+}else if(inDec&&today<=24)sub.textContent="Avui és "+today+" de desembre. Obre la finestreta vermella!";
+
+const board=document.getElementById("board");
+board.innerHTML=ORDER.map(d=>{
+  const cls=["cell"];
+  if(d===today&&!test)cls.push("today");
+  if(!canOpen(d))cls.push("locked");
+  if(opened.includes(d)&&canOpen(d))cls.push("opened");
+  return '<div class="'+cls.join(" ")+'" data-d="'+d+'"><div class="back">'+d+'</div><button class="door" aria-label="Finestreta '+d+'">'+d+'</button></div>';
+}).join("");
+
+const toast=document.getElementById("toast");let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),2600)};
+
+const STAR='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 8.4H23l-6.8 5 2.6 8.4L12 17.8 5.2 22.8l2.6-8.4L1 9.4h8.4z"/></svg>';
+const stars=cell=>{
+  const r=cell.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<14;i++){
+    const a=Math.PI*2*i/14+Math.random()*.4,dist=40+Math.random()*60;
+    const el=document.createElement("span");el.className="star";el.innerHTML=STAR;
+    el.style.left=cx+"px";el.style.top=cy+"px";
+    el.style.setProperty("--dx",Math.cos(a)*dist+"px");el.style.setProperty("--dy",Math.sin(a)*dist+"px");
+    el.style.setProperty("--s",(.7+Math.random()*.9).toFixed(2));
+    el.style.animationDelay=(Math.random()*.15).toFixed(2)+"s";
+    document.body.appendChild(el);setTimeout(()=>el.remove(),1500);
+  }
+};
+const veil=document.getElementById("veil");
+const show=d=>{
+  const [t,a]=dec(F[d-1]);
+  document.getElementById("cday").textContent=d+" de desembre";
+  document.getElementById("ctext").textContent="«"+t+"»";
+  document.getElementById("cwho").textContent="— "+a;
+  document.body.classList.add("reading");
+  veil.classList.add("show");document.getElementById("cclose").focus();
+};
+const hide=()=>{veil.classList.remove("show");document.body.classList.remove("reading")};
+document.getElementById("cclose").addEventListener("click",hide);
+veil.addEventListener("click",e=>{if(e.target===veil)hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+
+board.addEventListener("click",e=>{
+  const cell=e.target.closest(".cell");if(!cell)return;
+  const d=+cell.dataset.d;
+  if(!canOpen(d)){say("Encara no! Aquesta finestreta s'obre el "+d+" de desembre.");return}
+  const was=cell.classList.contains("opened");
+  cell.classList.add("opened");
+  if(!opened.includes(d)){opened.push(d);save()}
+  const slow=!was&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(()=>stars(cell),slow?1500:0);
+  setTimeout(()=>show(d),slow?2200:500);
+});
+}
+</script>
+</body>
+</html>
