@@ -2,10 +2,15 @@
 <!--
   ============================================================
   PROJECTE : Calendari d'Advent 2026 (frases)
-  VERSIÓ   : v1.9
+  VERSIÓ   : v2.0 (FINAL)
   AUTOR    : Albert Martínez (fet amb Claude)
   ------------------------------------------------------------
   HISTORIAL
+  v2.0 (29-11-2026) - VERSIÓ FINAL per publicar a GitHub Pages
+    - Eliminats els modes de prova (#prova i #dia-X): només
+      compta la data del mòbil.
+    - Memòria de finestretes obertes nova (advent2026_v2): tot el
+      que s'hagi obert en proves s'oblida i es comença de zero.
   v1.9 (29-11-2026)
     - Dia 17: nova frase de Maquiavel (la tormenta) en lloc de la
       del policia, que passa a la carpeta 2027_Frases.
@@ -107,7 +112,6 @@ main{transition:filter .6s ease,opacity .6s ease}
 body.reading main{filter:blur(6px) brightness(.55);opacity:.85}
 .cell:not(.today) button.door{filter:grayscale(.85) brightness(.55)}
 .cell:not(.today) .back{opacity:.5}
-body.alltest .cell button.door{filter:none}
 .cell.locked button.door{opacity:.9}
 .cell.locked button.door::before{content:"🔒";position:absolute;bottom:6px;right:8px;font-size:12px;opacity:.55}
 .cell.opened button.door{transform:rotateY(-105deg)}
@@ -235,24 +239,19 @@ const dec=s=>decodeURIComponent(escape(atob(s))).split("\u0001");
 /* Ordre barrejat de les portes a la graella (com un calendari de cartró) */
 const ORDER=[7,15,3,21,11,1,18,9,24,5,13,20,2,17,10,23,6,14,19,4,22,12,8,16];
 
-const test=location.hash==="#prova";
-const sim=/^#dia-(\d{1,2})$/.exec(location.hash);
-const simDay=sim&&+sim[1]>=1&&+sim[1]<=24?+sim[1]:0;
-const now=simDay?new Date(YEAR,11,simDay,12):new Date();
+const test=false;
+const now=new Date();
 const inDec=now.getFullYear()===YEAR&&now.getMonth()===11;
 const after=now.getFullYear()>YEAR||(now.getFullYear()===YEAR&&now.getMonth()>11);
 const today=inDec?now.getDate():0;
-if(test)document.body.classList.add("alltest");
-window.addEventListener("hashchange",()=>location.reload());
 const canOpen=d=>test||after||(inDec&&d<=today);
 
 let opened=[];
-try{opened=JSON.parse(localStorage.getItem("advent2026")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("advent2026",JSON.stringify(opened))}catch(e){}};
+try{opened=JSON.parse(localStorage.getItem("advent2026_v2")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("advent2026_v2",JSON.stringify(opened))}catch(e){}};
 
 const sub=document.getElementById("sub");
-if(test)sub.textContent="Mode prova: totes les finestretes es poden obrir.";
-else if(!inDec&&!after){
+if(!inDec&&!after){
   const start=new Date(YEAR,11,1);
   const days=Math.ceil((start-now)/864e5);
   sub.textContent=days>1?"Falten "+days+" dies perquè s'obri la primera finestreta.":"Demà s'obre la primera finestreta!";
